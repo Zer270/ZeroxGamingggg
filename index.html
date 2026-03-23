@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroxGaming - Gaming Bio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="stars"></div>
+    <div class="mouse-light"></div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <button class="close-btn" onclick="closeAuthModal()">&times;</button>
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active">
+                    <h2>Đăng Nhập</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginUsername">Username</label>
+                            <input type="text" id="loginUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Đăng Nhập</button>
+                    </form>
+                    <p class="auth-switch">Chưa có tài khoản? <a href="#" onclick="switchAuth('register')">Đăng ký</a></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form">
+                    <h2>Đăng Ký</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="regUsername">Username</label>
+                            <input type="text" id="regUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Đăng Ký</button>
+                    </form>
+                    <p class="auth-switch">Đã có tài khoản? <a href="#" onclick="switchAuth('login')">Đăng Nhập</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1 class="logo-text">
+                    <span class="letter" style="--i: 1">Z</span>
+                    <span class="letter" style="--i: 2">e</span>
+                    <span class="letter" style="--i: 3">r</span>
+                    <span class="letter" style="--i: 4">o</span>
+                    <span class="letter" style="--i: 5">x</span>
+                    <span class="letter" style="--i: 6">G</span>
+                    <span class="letter" style="--i: 7">a</span>
+                    <span class="letter" style="--i: 8">m</span>
+                    <span class="letter" style="--i: 9">i</span>
+                    <span class="letter" style="--i: 10">n</span>
+                    <span class="letter" style="--i: 11">g</span>
+                </h1>
+            </div>
+
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" onclick="showSection('home')">Trang Chủ</a>
+                <a href="#bedrock" class="nav-link" onclick="showSection('bedrock')">RS Pack Bedrock</a>
+                <a href="#java" class="nav-link" onclick="showSection('java')">RS Java</a>
+                <a href="#pvp" class="nav-link" onclick="showSection('pvp')">Box PvP</a>
+            </div>
+
+            <div class="nav-right">
+                <span id="adminBadge" class="admin-badge" style="display: none;">ADMIN</span>
+                <button id="authBtn" class="btn-auth" onclick="openAuthModal()">Đăng Nhập</button>
+                <button id="logoutBtn" class="btn-logout" style="display: none;" onclick="handleLogout()">Đăng Xuất</button>
+                <button class="nav-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <header class="header">
+                <div class="container">
+                    <div class="profile-card">
+                        <div class="avatar-wrapper">
+                            <img src="https://via.placeholder.com/150" alt="Avatar" class="avatar">
+                        </div>
+                        <h1 class="username">ZeroxGaming</h1>
+                        <p class="bio">🎮 Pro Gamer | Content Creator | Pack Developer</p>
+                        <p class="bio-description">Chuyên Minecraft, yêu thích mod, pack đẹp và chơi tốt</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Quick Stats -->
+            <section class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Pack Bedrock</h3>
+                            <p class="stat-number" id="statBedrock">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Pack Java</h3>
+                            <p class="stat-number" id="statJava">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Players Ranked</h3>
+                            <p class="stat-number" id="statPlayers">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Links -->
+            <section class="social-section">
+                <div class="container">
+                    <h2>Follow Me</h2>
+                    <div class="social-links">
+                        <a href="https://discord.gg/yourserver" target="_blank" class="social-btn discord-btn">
+                            <i class="fab fa-discord"></i>
+                            <span>Discord</span>
+                        </a>
+                        <a href="https://youtube.com/yourchannel" target="_blank" class="social-btn youtube-btn">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                        <a href="https://tiktok.com/@yourprofile" target="_blank" class="social-btn tiktok-btn">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Bedrock Packs Section -->
+        <section id="bedrock" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-cube"></i> Bedrock Packs</h2>
+                    <button id="addBedrockBtn" class="btn-add" style="display: none;" onclick="openAddPackModal('bedrock')">
+                        <i class="fas fa-plus"></i> Thêm Pack
+                    </button>
+                </div>
+
+                <div class="packs-grid" id="bedrockPacks">
+                    <!-- Loaded from data -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Java Packs Section -->
+        <section id="java" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-java"></i> Java Packs</h2>
+                    <button id="addJavaBtn" class="btn-add" style="display: none;" onclick="openAddPackModal('java')">
+                        <i class="fas fa-plus"></i> Thêm Pack
+                    </button>
+                </div>
+
+                <div class="packs-grid" id="javaPacks">
+                    <!-- Loaded from data -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PvP Section -->
+        <section id="pvp" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-sword"></i> Box PvP</h2>
+                </div>
+
+                <!-- PvP Tabs -->
+                <div class="pvp-tabs">
+                    <button class="tab-btn active" onclick="switchPvPTab('sword')">Sword PvP</button>
+                    <button class="tab-btn" onclick="switchPvPTab('crystal')">Crystal PvP</button>
+                </div>
+
+                <!-- Sword PvP Leaderboard -->
+                <div id="swordPvP" class="pvp-content active">
+                    <div class="leaderboard-header">
+                        <h3>Bảng Xếp Hạng Sword PvP</h3>
+                        <button id="addSwordBtn" class="btn-add" style="display: none;" onclick="openAddPlayerModal('sword')">
+                            <i class="fas fa-plus"></i> Thêm Người Chơi
+                        </button>
+                    </div>
+                    <div class="leaderboard" id="swordLeaderboard">
+                        <!-- Loaded from data -->
+                    </div>
+                </div>
+
+                <!-- Crystal PvP Leaderboard -->
+                <div id="crystalPvP" class="pvp-content">
+                    <div class="leaderboard-header">
+                        <h3>Bảng Xếp Hạng Crystal PvP</h3>
+                        <button id="addCrystalBtn" class="btn-add" style="display: none;" onclick="openAddPlayerModal('crystal')">
+                            <i class="fas fa-plus"></i> Thêm Người Chơi
+                        </button>
+                    </div>
+                    <div class="leaderboard" id="crystalLeaderboard">
+                        <!-- Loaded from data -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Pack Modal -->
+    <div id="packModal" class="modal">
+        <div class="modal-content pack-modal">
+            <button class="close-btn" onclick="closePackModal()">&times;</button>
+            <h2 id="packModalTitle">Thêm Pack</h2>
+            <form onsubmit="handleSavePack(event)">
+                <div class="form-group">
+                    <label for="packName">Tên Pack</label>
+                    <input type="text" id="packName" required>
+                </div>
+                <div class="form-group">
+                    <label for="packDesc">Mô Tả</label>
+                    <textarea id="packDesc" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="packImage">URL Ảnh</label>
+                    <input type="url" id="packImage" required>
+                </div>
+                <div class="form-group">
+                    <label for="packTags">Tags (cách nhau bằng dấu phẩy)</label>
+                    <input type="text" id="packTags" placeholder="FPS Boost, PvP, UI">
+                </div>
+                <div class="form-group">
+                    <label for="packLink">Link Download</label>
+                    <input type="url" id="packLink" required>
+                </div>
+                <button type="submit" class="btn-submit">Lưu</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Player Modal -->
+    <div id="playerModal" class="modal">
+        <div class="modal-content player-modal">
+            <button class="close-btn" onclick="closePlayerModal()">&times;</button>
+            <h2>Thêm Người Chơi</h2>
+            <form onsubmit="handleAddPlayer(event)">
+                <div class="form-group">
+                    <label for="playerName">Tên Người Chơi</label>
+                    <input type="text" id="playerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="playerKills">Kill</label>
+                    <input type="number" id="playerKills" required>
+                </div>
+                <div class="form-group">
+                    <label for="playerRank">Rank</label>
+                    <select id="playerRank" required>
+                        <option value="đồng">Đồng</option>
+                        <option value="bạc">Bạc</option>
+                        <option value="bạch kim">Bạch Kim</option>
+                        <option value="kim cương">Kim Cương</option>
+                        <option value="pro">Pro</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Thêm</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 ZeroxGaming. All rights reserved. 🎮</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
